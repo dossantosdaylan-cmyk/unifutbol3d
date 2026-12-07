@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>UNIFUTBOL - Mando</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#04122b">
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:#04122b;color:#fff;font-family:'Segoe UI',Arial,sans-serif;overflow:hidden;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;touch-action:none}
+#app{position:fixed;inset:0;display:flex;flex-direction:column;gap:8px;padding:8px 10px calc(env(safe-area-inset-bottom,0px) + 8px);background:linear-gradient(180deg,#04122b,#0a2a66 60%,#0f4fa8)}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.logo{display:flex;flex-direction:column;line-height:.9}
+.l1{font:italic 900 16px 'Bahnschrift',Arial;letter-spacing:.06em;color:#fff;text-shadow:0 2px 0 #1457c8}
+.l2{font:italic 900 22px 'Bahnschrift',Arial;letter-spacing:.04em;color:#3da5ff;text-shadow:0 0 10px #3da5ff66}
+.l3{font:700 9px 'Segoe UI';letter-spacing:.3em;color:#c4e5ff;text-transform:uppercase;margin-top:2px}
+.btns{display:flex;gap:6px;flex-wrap:wrap}
+.sm{font:700 11px 'Segoe UI';text-transform:uppercase;letter-spacing:.1em;padding:6px 10px;border:1px solid #3da5ff;border-radius:4px;background:#0b2a66;color:#c4e5ff;cursor:pointer}
+.sm.act{background:#3da5ff;color:#04122b}
+.status{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.pill{display:flex;align-items:center;gap:6px;font:700 11px 'Segoe UI';letter-spacing:.1em;text-transform:uppercase;background:#061a3f;border:1px solid #ff6a5c;border-radius:4px;padding:5px 10px;color:#c4e5ff}
+.pill.ok{border-color:#3da5ff}
+.dot{width:7px;height:7px;border-radius:50%;background:#ff6a5c;display:inline-block}
+.pill.ok .dot{background:#3da5ff}
+.mirror{position:relative;flex:1 1 auto;min-height:20vh;max-height:42vh;border-radius:6px;overflow:hidden;border:2px solid #3da5ff77;background:#02101f;display:flex;align-items:center;justify-content:center}
+.mirror img{width:100%;height:100%;object-fit:contain}
+.mirror .empty{font:700 14px 'Segoe UI';color:#c4e5ff;letter-spacing:.2em;text-transform:uppercase}
+.score{position:absolute;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:center;padding:4px 10px;background:linear-gradient(180deg,#061a3fcc,transparent);gap:6px}
+.score .tn{font:700 11px 'Segoe UI';letter-spacing:.12em;text-transform:uppercase}
+.score .sn{font:800 16px 'Bahnschrift',Arial;color:#3da5ff;flex:1;text-align:center}
+.score .ck{font:800 12px Consolas,monospace;color:#c4e5ff}
+.controls{flex:1 1 auto;display:flex;align-items:flex-end;justify-content:space-between;gap:8px;min-height:30vh;padding-bottom:22px}
+.joy{width:min(38vmin,180px);height:min(38vmin,180px);border-radius:50%;background:#ffffff14;border:2px solid #ffffff44;position:relative;touch-action:none;flex:none}
+.knob{position:absolute;left:50%;top:50%;width:32%;height:32%;margin:-16% 0 0 -16%;border-radius:50%;background:#3da5ffcc;border:2px solid #fff;pointer-events:none}
+.joy .lbl{position:absolute;bottom:-20px;left:0;right:0;text-align:center;font:700 10px 'Segoe UI';color:#c4e5ff;letter-spacing:.3em}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(60px,1fr));gap:8px;flex:1 1 auto;max-width:62%}
+.grid button{height:min(14vmin,56px);border-radius:10px;background:#0b2a66;border:2px solid #3da5ff;color:#fff;font:italic 800 clamp(10px,2.4vmin,14px) 'Bahnschrift',Arial;letter-spacing:.04em;text-transform:uppercase;cursor:pointer;touch-action:none;user-select:none}
+.grid button.on{background:#3da5ff;color:#04122b}
+.pc{flex:1 1 auto;display:none;align-items:center;justify-content:center;background:#061a3f;border:1px solid #3da5ff55;border-radius:6px;padding:12px}
+.pc div{font:600 13px 'Segoe UI';color:#c4e5ff;line-height:1.9;text-align:center;max-width:520px}
+kbd{background:#fff;color:#061a3f;border-radius:3px;padding:1px 7px;font:700 12px 'Segoe UI';margin:0 1px;display:inline-block}
+body.pcmode .controls{display:none}
+body.pcmode .pc{display:flex}
+.foot{font:600 10px 'Segoe UI';color:#c4e5ff;letter-spacing:.16em;text-transform:uppercase;text-align:center;opacity:.8}
+#srv{display:none;position:fixed;inset:0;background:#04122bee;z-index:9;align-items:center;justify-content:center;flex-direction:column;gap:10px;padding:20px;text-align:center}
+#srv input{font:700 16px 'Segoe UI';padding:10px 14px;border-radius:6px;border:2px solid #3da5ff;background:#061a3f;color:#fff;width:min(320px,90vw);text-align:center}
+</style>
+</head>
+<body>
+<div id="app">
+  <div class="top">
+    <div class="logo"><span class="l1">UNI</span><span class="l2">FUTBOL</span><span class="l3">MANDO WEB</span></div>
+    <div class="btns">
+      <button class="sm" id="bFull">Fullscreen</button>
+      <button class="sm" id="bRe">Re-conectar</button>
+      <button class="sm" id="bSrv">Sala</button>
+      <button class="sm" id="bMode">Modo: Touch</button>
+    </div>
+  </div>
+
+  <div class="status">
+    <div class="pill" id="pConn"><i class="dot"></i><span>Conectando…</span></div>
+    <div class="pill" id="pHost"><i class="dot"></i><span>Sin host</span></div>
+    <div class="pill" id="pRole"><span>Rol: esperando…</span></div>
+    <div class="pill" id="pSala" style="cursor:pointer"><span>Sala: ----</span></div>
+    <div class="pill ok" id="pName"></div>
+  </div>
+
+  <div class="mirror">
+    <div class="empty" id="mEmpty">Esperando juego…</div>
+    <img id="mImg" alt="" style="display:none">
+    <div class="score"><span class="tn" id="n0">J1</span><span class="sn" id="sc">0 - 0</span><span class="tn" id="n1">CPU</span><span class="ck" id="ck">--:--</span></div>
+  </div>
+
+  <div class="controls">
+    <div class="joy" id="joy"><i class="knob" id="knob"></i><span class="lbl">MOVE</span></div>
+    <div class="grid" id="grid"></div>
+  </div>
+
+  <div class="pc"><div>
+    <b>MODO PC ACTIVO</b> — usá el teclado para controlar al jugador <span id="pcN">1</span>.<br><br>
+    <kbd>W A S D</kbd> / <kbd>↑↓←→</kbd> mover · <kbd>Espacio</kbd> tiro · <kbd>C</kbd> pase · <kbd>X</kbd> largo<br>
+    <kbd>F</kbd> quitar · <kbd>G</kbd> gambeta · <kbd>H</kbd> sombrero · <kbd>Shift</kbd> correr<br>
+    <kbd>E</kbd> arquero · <kbd>Q</kbd> cambiar jugador<br><br>
+    El espejo de arriba muestra lo que se ve en el juego.
+  </div></div>
+
+  <div class="foot">Misma red WiFi · hasta 2 mandos · el primero es J1, el segundo J2</div>
+</div>
+
+<div id="srv">
+  <div style="font:700 14px 'Segoe UI';letter-spacing:.15em;text-transform:uppercase">Código de sala</div>
+  <input id="salaIn" placeholder="ABCD" maxlength="8" autocapitalize="characters" autocorrect="off" spellcheck="false" style="text-transform:uppercase;letter-spacing:.3em;font-size:28px">
+  <div style="font:600 12px 'Segoe UI';color:#c4e5ff;max-width:340px">Es el código que aparece abajo en la pantalla del juego (tele / PC).</div>
+  <div id="srvBox" style="display:none;flex-direction:column;gap:8px;align-items:center">
+    <div style="font:700 12px 'Segoe UI';letter-spacing:.15em;text-transform:uppercase;margin-top:6px">Servidor</div>
+    <input id="srvIn" placeholder="192.168.1.20:3000 o mi-app.onrender.com" autocapitalize="off" autocorrect="off" spellcheck="false">
+  </div>
+  <div style="margin-top:6px"><button class="sm" id="srvOk">Conectar</button> <button class="sm" id="srvNo">Cancelar</button></div>
+</div>
+
+<script>
+(function(){
+  var $ = function(id){return document.getElementById(id)};
+  var ACT = [["k","TIRO"],["a","PASE"],["b","LARGO"],["t","QUITAR"],["g","GAMBETA"],["s","CORRER"],["w","CAMBIO"],["v","ARQUERO"],["h","SOMBRERO"]];
+  var PC_KEYS = {KeyW:"u",KeyS:"d",KeyA:"l",KeyD:"r",Space:"k",KeyC:"a",KeyX:"b",KeyF:"t",ShiftLeft:"s",KeyG:"g",KeyH:"h",KeyE:"v",KeyQ:"w"};
+
+  var ws = null, closed = false, role = "?", mode = "touch", timer = null;
+  var devName = (function(){
+    var ua = navigator.userAgent.toLowerCase();
+    var b = /android|iphone|ipod|mobile/.test(ua) ? "Cel" : /ipad|tablet/.test(ua) ? "Tab" : "PC";
+    return b + "-" + Math.floor(Math.random()*900+100);
+  })();
+  $("pName").textContent = devName;
+
+  // ---- sala ----
+  var sala = (function(){
+    var q = (new URLSearchParams(location.search).get("sala") || "").toUpperCase().replace(/[^A-Z0-9]/g,"");
+    var sv = ""; try { sv = localStorage.getItem("uf_sala") || ""; } catch(e){}
+    var c = q || sv;
+    if (q) { try { localStorage.setItem("uf_sala", q); } catch(e){} }
+    return c;
+  })();
+  function showSala(){ $("pSala").lastElementChild.textContent = "Sala: " + (sala || "----"); $("pSala").classList.toggle("ok", !!sala); }
+  showSala();
+
+  // ---- dirección del servidor ----
+  function serverUrl(){
+    var saved = null; try { saved = localStorage.getItem("uf_srv"); } catch(e){}
+    var q = new URLSearchParams(location.search).get("ws");
+    var a = q || saved;
+    if (a) {
+      if (/^wss?:\/\//.test(a)) return a;
+      return (location.protocol === "https:" ? "wss://" : "ws://") + a.replace(/\/+$/,"") + "/ws";
+    }
+    if (location.protocol === "file:" || !location.host) return null; // abierto como archivo: hay que pedir IP
+    return (location.protocol === "https:" ? "wss:" : "ws:") + "//" + location.host + "/ws";
+  }
+
+  function setPill(id, ok, txt){ var p = $(id); p.classList.toggle("ok", !!ok); p.lastElementChild.textContent = txt; }
+  function setRole(r){
+    role = r;
+    var p = $("pRole");
+    p.classList.toggle("ok", r !== "?");
+    p.firstElementChild.textContent = r === "?" ? "Rol: esperando…" : r === "p1" ? "Mando principal · J1" : "Mando secundario · J2";
+    $("pcN").textContent = r === "p2" ? "2" : "1";
+  }
+
+  function connect(){
+    clearTimeout(timer);
+    if (closed) return;
+    if (!sala) { openSrv(); return; }
+    var url = serverUrl();
+    if (!url) { openSrv(); return; }
+    try { ws = new WebSocket(url); } catch(e){ timer = setTimeout(connect, 1500); return; }
+    var mine = ws;
+    ws.onopen = function(){
+      setPill("pConn", true, "Conectado");
+      ws.send(JSON.stringify({t:"hello", role:"pad", room:sala, name:devName, kind:mode}));
+    };
+    ws.onclose = function(){
+      if (mine !== ws) return;
+      setPill("pConn", false, "Conectando…"); setPill("pHost", false, "Sin host"); setRole("?");
+      timer = setTimeout(connect, 1500);
+    };
+    ws.onerror = function(){};
+    ws.onmessage = function(e){
+      var m; try { m = JSON.parse(e.data); } catch(_){ return; }
+      if (m.t === "role") setRole(m.role);
+      else if (m.t === "mirror") { $("mImg").src = m.data; $("mImg").style.display = "block"; $("mEmpty").style.display = "none"; setPill("pHost", true, "Host en vivo"); }
+      else if (m.t === "state") {
+        $("n0").textContent = (m.names && m.names[0]) || "J1";
+        $("n1").textContent = (m.names && m.names[1]) || "CPU";
+        $("sc").textContent = (m.score ? m.score[0] : 0) + " - " + (m.score ? m.score[1] : 0);
+        $("ck").textContent = m.clock || "--:--";
+      }
+      else if (m.t === "host-ok") setPill("pHost", true, "Host en vivo");
+      else if (m.t === "bad-room") { sala = ""; showSala(); openSrv(); }
+      else if (m.t === "extra") { setPill("pHost", true, "Solo mirás (ya hay 2 mandos)"); }
+      else if (m.t === "host-lost") { setPill("pHost", false, "Sin host"); $("mImg").style.display = "none"; $("mEmpty").style.display = ""; }
+    };
+  }
+  function reconnect(){ if (ws) { var w = ws; ws = null; try { w.close(); } catch(e){} } connect(); }
+
+  function send(o){ if (ws && ws.readyState === 1) ws.send(JSON.stringify(o)); }
+  function sendInput(k, down){ send({t:"input", role:role, ev:{a: down ? "down" : "up", k:k}}); }
+  function sendAxis(x, y){ send({t:"axis", role:role, x:x, y:y}); }
+
+  // ---- botones ----
+  var grid = $("grid");
+  ACT.forEach(function(a){
+    var b = document.createElement("button"); b.textContent = a[1];
+    b.addEventListener("pointerdown", function(e){ e.preventDefault(); try { b.setPointerCapture(e.pointerId); } catch(_){} sendInput(a[0], true); b.classList.add("on"); });
+    var up = function(){ sendInput(a[0], false); b.classList.remove("on"); };
+    b.addEventListener("pointerup", up); b.addEventListener("pointercancel", up);
+    grid.appendChild(b);
+  });
+
+  // ---- joystick ----
+  (function(){
+    var joy = $("joy"), knob = $("knob"), pid = null;
+    function move(e){
+      var r = joy.getBoundingClientRect();
+      var dx = (e.clientX - r.left - r.width/2) / (r.width/2);
+      var dy = (e.clientY - r.top - r.height/2) / (r.height/2);
+      var l = Math.hypot(dx, dy); if (l > 1) { dx /= l; dy /= l; }
+      knob.style.transform = "translate(" + (dx*r.width*0.32) + "px," + (dy*r.height*0.32) + "px)";
+      sendAxis(dx, dy);
+    }
+    function up(e){ if (e && e.pointerId !== pid) return; pid = null; knob.style.transform = ""; sendAxis(0, 0); }
+    joy.addEventListener("pointerdown", function(e){ pid = e.pointerId; try { joy.setPointerCapture(e.pointerId); } catch(_){} move(e); });
+    joy.addEventListener("pointermove", function(e){ if (e.pointerId === pid) move(e); });
+    joy.addEventListener("pointerup", up); joy.addEventListener("pointercancel", up);
+  })();
+
+  // ---- teclado (modo PC) ----
+  var held = {};
+  function arrows(){
+    var x = 0, y = 0;
+    if (held.ArrowLeft) x -= 1; if (held.ArrowRight) x += 1;
+    if (held.ArrowUp) y -= 1; if (held.ArrowDown) y += 1;
+    sendAxis(x, y);
+  }
+  window.addEventListener("keydown", function(e){
+    if (mode !== "pc" || $("srv").style.display === "flex") return;
+    var arrow = /^Arrow(Up|Down|Left|Right)$/.test(e.code);
+    if (PC_KEYS[e.code] || arrow) e.preventDefault();
+    if (held[e.code]) return; held[e.code] = 1;
+    if (PC_KEYS[e.code]) sendInput(PC_KEYS[e.code], true);
+    if (arrow) arrows();
+  });
+  window.addEventListener("keyup", function(e){
+    if (mode !== "pc") return;
+    held[e.code] = 0;
+    if (PC_KEYS[e.code]) sendInput(PC_KEYS[e.code], false);
+    if (/^Arrow(Up|Down|Left|Right)$/.test(e.code)) arrows();
+  });
+  window.addEventListener("blur", function(){ // soltar todo si se pierde el foco
+    Object.keys(held).forEach(function(k){ if (held[k]) { held[k] = 0; if (PC_KEYS[k]) sendInput(PC_KEYS[k], false); } });
+    sendAxis(0, 0);
+  });
+
+  // ---- botones de la barra ----
+  $("bMode").onclick = function(){
+    mode = mode === "touch" ? "pc" : "touch";
+    document.body.classList.toggle("pcmode", mode === "pc");
+    $("bMode").classList.toggle("act", mode === "pc");
+    $("bMode").textContent = "Modo: " + (mode === "pc" ? "PC" : "Touch");
+    send({t:"pad-mode", kind:mode});
+  };
+  function full(){ var el = document.documentElement; try { (el.requestFullscreen || el.webkitRequestFullscreen).call(el); } catch(e){} }
+  $("bFull").onclick = full;
+  $("bRe").onclick = reconnect;
+  var once = function(){ full(); window.removeEventListener("pointerdown", once); };
+  window.addEventListener("pointerdown", once);
+
+  // ---- diálogo de sala / servidor ----
+  var isFile = location.protocol === "file:" || !location.host;
+  function openSrv(){
+    var v = ""; try { v = localStorage.getItem("uf_srv") || ""; } catch(e){}
+    $("salaIn").value = sala;
+    $("srvIn").value = v;
+    $("srvBox").style.display = isFile ? "flex" : "none";
+    $("srv").style.display = "flex";
+    setTimeout(function(){ $("salaIn").focus(); }, 50);
+  }
+  $("bSrv").onclick = openSrv; $("pSala").onclick = openSrv;
+  $("srvNo").onclick = function(){ $("srv").style.display = "none"; };
+  function okSrv(){
+    var c = $("salaIn").value.toUpperCase().replace(/[^A-Z0-9]/g,"");
+    if (c.length < 3) { $("salaIn").focus(); return; }
+    sala = c; try { localStorage.setItem("uf_sala", c); } catch(e){}
+    if (isFile) { var v = $("srvIn").value.trim(); try { if (v) localStorage.setItem("uf_srv", v); else localStorage.removeItem("uf_srv"); } catch(e){} }
+    showSala(); $("srv").style.display = "none"; reconnect();
+  }
+  $("srvOk").onclick = okSrv;
+  $("salaIn").addEventListener("keydown", function(e){ if (e.key === "Enter") okSrv(); });
+
+  connect();
+})();
+</script>
+</body>
+</html>

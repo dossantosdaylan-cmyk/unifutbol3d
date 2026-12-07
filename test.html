@@ -1,0 +1,11 @@
+<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Test</title></head>
+<body style="margin:0;background:#0a2a66;color:#fff;font:700 28px Arial;padding:30px">
+<div style="font-size:48px;color:#3da5ff">LA RED FUNCIONA</div>
+<p>Si ves esto, la tele llega al servidor.</p>
+<p id="w">WebGL: probando...</p><p id="s">WebSocket: probando...</p>
+<script>
+try{var c=document.createElement("canvas"),g=c.getContext("webgl")||c.getContext("experimental-webgl");document.getElementById("w").textContent="WebGL: "+(g?"SI (el juego deberia andar)":"NO (el juego NO puede andar en este navegador)")}catch(e){document.getElementById("w").textContent="WebGL: NO ("+e+")"}
+try{var u=(location.protocol==="https:"?"wss://":"ws://")+location.host+"/ws",ws=new WebSocket(u);
+ws.onopen=function(){document.getElementById("s").textContent="WebSocket: SI";ws.close()};
+ws.onerror=function(){document.getElementById("s").textContent="WebSocket: ERROR"}}catch(e){document.getElementById("s").textContent="WebSocket: NO ("+e+")"}
+</script></body></html>

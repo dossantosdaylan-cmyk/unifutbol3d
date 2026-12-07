@@ -1,0 +1,13 @@
+# Datos del club. Tipos de camiseta: solido, rayas_verticales, rayas_horizontales, franja_horizontal, banda_diagonal, mitades
+nombre=River Plate
+corto=RIV
+camiseta=banda_diagonal
+color1=#e30613
+color2=#ffffff
+short=#0a0a0a
+medias=#ffffff
+arquero=#38c172
+formacion=4-3-3
+# Opcionales (poné el archivo en esta misma carpeta y sacá el # de adelante):
+#hinchada=hinchada.mp3
+#logo=logo.png

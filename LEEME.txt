@@ -1,0 +1,52 @@
+UNIFUTBOL 3D
+============
+
+OPCION A - JUGAR ONLINE: juego en el navegador de la TV, mando en el celular
+-----------------------------------------------------------------------------
+Hace falta hostear esta carpeta UNA vez (es gratis y no tiene build ni npm install):
+
+  1) Subi la carpeta a un repo de GitHub.
+  2) En https://render.com -> New -> Web Service -> elegi el repo.
+       Build Command:  (vacio)      Start Command:  node server/server.js
+     (o "New -> Blueprint": ya trae render.yaml)
+     Plan Free. Te da una URL tipo  https://unifutbol.onrender.com
+     (el plan free se "duerme" a los 15 min sin uso: la primera carga tarda ~30 s)
+  3) En el navegador de la TV abri:   https://unifutbol.onrender.com
+     Abajo en pantalla aparece:  "Mando celular: abri unifutbol.onrender.com/c  -  Sala K7QP"
+  4) En el celular abri esa direccion (/c), escribi el codigo de sala y listo.
+     El 1er celular es J1, el 2do es J2. Hasta 2 mandos mas 1 que solo mira.
+     (Railway / Fly.io / cualquier VPS con Node sirven igual: node server/server.js)
+
+  Mandos en la TV, sin celular:
+     - Teclado USB/Bluetooth en la TV: WASD mover, Espacio tiro, C pase, X largo,
+       F quitar, G gambeta, H sombrero, Shift correr, E arquero, Q cambiar.
+       (se pueden cambiar en el menu 06 CONTROLES)
+     - Joystick USB/Bluetooth: menu 06 CONTROLES -> JOYSTICK USB (toca un boton primero).
+     - Tambien se puede abrir /c en una PC y usar "Modo: PC" para jugar con su teclado.
+
+OPCION B - JUGAR EN CASA, sin hostear nada
+-------------------------------------------
+  - Necesitas Node.js (https://nodejs.org, version LTS). NO hay que hacer npm install.
+  - Doble clic en INICIAR.bat (Linux/Mac: INICIAR.sh).
+    Se abren solos el juego y el mando (sala LOCAL).
+  - Celular: abri la direccion que muestra el cartel de abajo del juego
+    (tipo 192.168.X.X:3000/c), misma WiFi.
+  - Si Windows pregunta por el Firewall: Permitir (redes privadas).
+  - Para ver el juego en la TV con este modo, abri en su navegador la misma
+    direccion del PC:  http://192.168.X.X:3000   (la TV y el PC en la misma WiFi).
+
+ARCHIVOS
+  juego.html     el juego 3D            control.html   el mando web
+  server/        servidor (sirve todo + une juego y mandos por salas)
+  lib/           three.js local         modo3dmedia/   ligas, clubes y jugadores
+
+AGREGAR LIGAS / CLUBES
+  Copia modo3dmedia/_PLANTILLA_LIGA, sacale el "_" al nombre y edita los .txt.
+  El indice se arma solo cada vez que el servidor recibe el pedido.
+
+PROBLEMAS
+  - "Sala: ----" en el mando: escribi el codigo que muestra el juego.
+  - "Sin host": el juego no esta abierto, o tiene otro codigo de sala.
+  - Si la TV es muy vieja y no abre el juego, hace falta un navegador con WebGL
+    (Chrome/Edge/Firefox/Silk reciente). Probalo con Opcion B desde una PC primero.
+  - Bajar calidad: CONFIGURACION -> Preajuste "Media" o "Baja".

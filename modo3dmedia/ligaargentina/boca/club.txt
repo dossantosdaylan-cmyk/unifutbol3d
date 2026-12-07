@@ -1,0 +1,13 @@
+# Datos del club. Tipos de camiseta: solido, rayas_verticales, rayas_horizontales, franja_horizontal, banda_diagonal, mitades
+nombre=Boca Juniors
+corto=BOC
+camiseta=franja_horizontal
+color1=#0b3d91
+color2=#f6c700
+short=#0b3d91
+medias=#0b3d91
+arquero=#f2c230
+formacion=4-4-2
+# Opcionales (poné el archivo en esta misma carpeta y sacá el # de adelante):
+#hinchada=hinchada.mp3
+#logo=logo.png

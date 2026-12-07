@@ -1,0 +1,19 @@
+# numero;nombre;posicion;velocidad;tiro;pase;regate;defensa;fisico;arquero
+# Los 11 primeros son los titulares (uno debe ser POR). Posiciones: POR, DEF, MED, DEL. Valores de 1 a 99.
+# El resto son suplentes (por ahora no juegan en la beta).
+1;Arquero 1;POR;55;35;50;40;50;72;76
+2;Defensor 1;DEF;68;42;58;52;76;78;10
+3;Defensor 2;DEF;66;40;56;50;78;80;10
+4;Defensor 3;DEF;66;40;56;50;77;79;10
+5;Defensor 4;DEF;70;44;60;55;74;76;10
+6;Mediocampista 1;MED;70;58;76;70;66;70;10
+7;Mediocampista 2;MED;72;62;78;72;62;68;10
+8;Mediocampista 3;MED;74;66;74;74;58;66;10
+9;Delantero 1;DEL;80;76;62;78;40;68;10
+10;Delantero 2;DEL;78;82;64;76;38;70;10
+11;Delantero 3;DEL;82;78;60;80;36;66;10
+12;Arquero 2;POR;50;30;45;35;45;70;70
+13;Defensor 5;DEF;64;38;54;48;72;76;10
+14;Mediocampista 4;MED;68;56;70;66;60;66;10
+15;Delantero 4;DEL;76;72;58;72;38;64;10
+16;Delantero 5;DEL;74;70;56;70;36;64;10

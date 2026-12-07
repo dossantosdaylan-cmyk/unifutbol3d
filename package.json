@@ -1,0 +1,8 @@
+{
+  "name": "unifutbol-3d",
+  "version": "2.0.0",
+  "private": true,
+  "description": "UNIFUTBOL 3D - juego + mando web (sin dependencias)",
+  "scripts": { "start": "node server/server.js" },
+  "engines": { "node": ">=18" }
+}

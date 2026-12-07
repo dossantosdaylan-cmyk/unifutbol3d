@@ -1,0 +1,11 @@
+SONIDOS (todos opcionales, formato .mp3). Si un archivo no existe el juego sigue sin sonido.
+
+Poné acá, con estos nombres exactos:
+  ambiente.mp3   sonido de estadio general (se usa si el club local no tiene hinchada propia)
+  gol.mp3        grito de gol que suena cuando se hace un gol
+  silbato.mp3    silbato de inicio y fin del partido
+
+Hinchada de un club en particular: poné hinchada.mp3 dentro de la carpeta del club
+(por ejemplo modo3dmedia/ligaargentina/river/hinchada.mp3) y en su club.txt agregá la línea
+  hinchada=hinchada.mp3
+La hinchada del club de J1 (local) suena durante todo el partido.

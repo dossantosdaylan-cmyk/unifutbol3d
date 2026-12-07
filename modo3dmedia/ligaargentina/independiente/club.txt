@@ -1,0 +1,13 @@
+# Datos del club. Tipos de camiseta: solido, rayas_verticales, rayas_horizontales, franja_horizontal, banda_diagonal, mitades
+nombre=Independiente
+corto=IND
+camiseta=solido
+color1=#d11a2a
+color2=#ffffff
+short=#0b2a6b
+medias=#d11a2a
+arquero=#2fbf4a
+formacion=4-3-3
+# Opcionales (poné el archivo en esta misma carpeta y sacá el # de adelante):
+#hinchada=hinchada.mp3
+#logo=logo.png

@@ -1,0 +1,7 @@
+services:
+  - type: web
+    name: unifutbol
+    runtime: node
+    plan: free
+    buildCommand: echo "sin dependencias"
+    startCommand: node server/server.js
